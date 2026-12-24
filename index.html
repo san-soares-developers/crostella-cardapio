@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crostella Forneria Artesanal — Cardápio Digital (35cm)</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="brand-box">
+                <img src="img/logo-crostella.png" alt="Crostella Forneria Artesanal" class="brand-logo"
+                    onerror="this.style.display='none'" />
+            </div>
+            <div class="header-text">
+                <h1>Crostella Forneria Artesanal</h1>
+                <p class="slogan">Massa artesanal de longa fermentação • Pizzas de 35cm (8 fatias)</p>
+                <span class="status-pill">Fornadas Noturnas • Ponte Rasa & Zona Leste</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Filtros + Montador Meio a Meio -->
+    <nav class="filter-bar">
+        <div class="container filter-inner">
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-category="todas" onclick="filterMenu('todas', this)">Todas
+                    (17)</button>
+                <button class="tab-btn" data-category="salgadas" onclick="filterMenu('salgadas', this)">Salgadas
+                    (12)</button>
+                <button class="tab-btn" data-category="doces" onclick="filterMenu('doces', this)">Doces (4)</button>
+                <button class="tab-btn" data-category="bebidas" onclick="filterMenu('bebidas', this)">Bebidas
+                    (1)</button>
+            </div>
+            <button class="half-trigger-btn" onclick="openHalfModal()">
+                ½ + ½ Montar Pizza Meio a Meio
+            </button>
+        </div>
+    </nav>
+
+    <!-- Vitrine Principal -->
+    <main class="container main-content">
+        <div class="menu-grid" id="menu-grid">
+            <!-- Renderizado dinamicamente pelo js/script.js -->
+        </div>
+    </main>
+
+    <!-- Barra da Sacola (acima do rodapé, sem cobri-lo) -->
+    <div class="floating-cart-bar" id="floating-cart-bar" onclick="toggleCartModal()">
+        <div class="container cart-bar-inner">
+            <span id="cart-count-badge">0 itens</span>
+            <strong>Ver Pedido e Enviar no WhatsApp</strong>
+            <span id="cart-bar-total">R$ 0,00</span>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-left">
+                <p><strong>Crostella Forneria Artesanal</strong> • Ponte Rasa, São Paulo - SP</p>
+                <p class="footer-sub">WhatsApp: (11) 93230-2548 • crostellaforneria@gmail.com</p>
+            </div>
+            <div class="footer-right">
+                <a href="https://vercel.app" target="_blank" rel="noopener noreferrer" class="dev-credit">
+                    Desenvolvido por <strong>SSDEV Global Core Unique</strong>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Montador Meio a Meio (35cm) -->
+    <div class="modal-backdrop" id="half-modal" onclick="closeModalOnBackdrop(event, 'half-modal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Pizza Meio a Meio — 35cm (8 fatias)</h2>
+                <button class="close-btn" onclick="closeHalfModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="half-rule-note">Regra da casa: prevalece o valor da metade de maior preço.</p>
+
+                <div class="form-group">
+                    <label for="half-flavor-1">1ª Metade *</label>
+                    <select id="half-flavor-1" onchange="updateHalfPreview()"></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="half-flavor-2">2ª Metade *</label>
+                    <select id="half-flavor-2" onchange="updateHalfPreview()"></select>
+                </div>
+
+                <div class="half-price-box">
+                    <span>Valor da Pizza Meio a Meio:</span>
+                    <strong id="half-preview-price">R$ 0,00</strong>
+                </div>
+
+                <button class="submit-order-btn" onclick="addHalfPizzaToCart()">
+                    Adicionar Meio a Meio ao Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Checkout / Sacola -->
+    <div class="modal-backdrop" id="cart-modal" onclick="closeModalOnBackdrop(event, 'cart-modal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Seu Pedido — Crostella</h2>
+                <button class="close-btn" onclick="toggleCartModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="cart-items-list" class="cart-items-list"></div>
+
+                <div class="cart-summary">
+                    <span>Total do Pedido (sem taxa de entrega):</span>
+                    <strong id="modal-total-value">R$ 0,00</strong>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-name">Seu Nome *</label>
+                    <input type="text" id="customer-name" placeholder="Ex.: Carlos Eduardo" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="delivery-type">Recebimento *</label>
+                    <select id="delivery-type" onchange="toggleAddressField()">
+                        <option value="Retirada na Ponte Rasa (sem taxa)">Retirada na Ponte Rasa (sem taxa)</option>
+                        <option value="Entrega Zona Leste (taxa a combinar)">Entrega Zona Leste (taxa a combinar no
+                            WhatsApp)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="address-group" style="display: none;">
+                    <label for="customer-address">Endereço Completo e Ponto de Referência *</label>
+                    <input type="text" id="customer-address" placeholder="Rua, número, complemento e bairro" />
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-method">Forma de Pagamento *</label>
+                    <select id="payment-method">
+                        <option value="Pix (na confirmação do pedido)">Pix (na confirmação do pedido)</option>
+                        <option value="Cartão Crédito/Débito (na entrega/retirada)">Cartão Crédito/Débito (na
+                            entrega/retirada)</option>
+                        <option value="Dinheiro (informar troco nas observações)">Dinheiro (informar troco nas
+                            observações)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="order-notes">Observações (opcional)</label>
+                    <textarea id="order-notes" rows="2"
+                        placeholder="Ex.: Sem cebola, troco para R$ 100,00..."></textarea>
+                </div>
+
+                <button class="submit-order-btn" onclick="sendOrderToWhatsApp()">
+                    Enviar Pedido no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
