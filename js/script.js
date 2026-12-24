@@ -2,29 +2,29 @@ const WHATSAPP_NUMBER = "5511932302548";
 
 const MENU_ITEMS = [
     // 12 Salgadas (35cm - 8 fatias)
-    { id: "mucarela", name: "Muçarela", category: "salgadas", price: 46.00, desc: "Molho de tomate artesanal, muçarela derretida, rodelas de tomate fresco, azeitonas e orégano." },
-    { id: "calabresa-pura", name: "Calabresa Tradicional", category: "salgadas", price: 46.00, desc: "Molho de tomate artesanal, calabresa fatiada curada, azeitonas e orégano (sem cebola)." },
-    { id: "calabresa-cebola", name: "Calabresa Acebolada", category: "salgadas", price: 46.00, desc: "Molho de tomate artesanal, calabresa fatiada, cebola fresca em rodelas, azeitonas e orégano." },
-    { id: "calabresa-requeijao", name: "Calabresa com Requeijão", category: "salgadas", price: 49.00, desc: "Molho de tomate artesanal, calabresa fatiada, cobertura generosa de requeijão cremoso, azeitonas e orégano." },
-    { id: "toscana", name: "Toscana", category: "salgadas", price: 48.00, desc: "Molho de tomate artesanal, calabresa moída temperada coberta com muçarela, azeitonas e orégano." },
-    { id: "baiana", name: "Baiana", category: "salgadas", price: 48.00, desc: "Molho de tomate artesanal, calabresa moída, ovo cozido picado, cebola, pimenta calabresa e orégano." },
-    { id: "bauru", name: "Bauru", category: "salgadas", price: 47.00, desc: "Molho de tomate artesanal, presunto fatiado, muçarela, rodelas de tomate fresco, azeitonas e orégano." },
-    { id: "portuguesa", name: "Portuguesa", category: "salgadas", price: 50.00, desc: "Molho de tomate artesanal, presunto, muçarela, ovo cozido, cebola, milho verde, azeitonas e orégano." },
-    { id: "frango-requeijao", name: "Frango com Requeijão", category: "salgadas", price: 49.00, desc: "Molho de tomate artesanal, peito de frango desfiado temperado, requeijão cremoso, azeitonas e orégano." },
-    { id: "caipira", name: "Caipira", category: "salgadas", price: 49.00, desc: "Molho de tomate artesanal, frango desfiado, milho verde, muçarela derretida, azeitonas e orégano." },
-    { id: "marguerita", name: "Marguerita", category: "salgadas", price: 47.00, desc: "Molho de tomate artesanal, muçarela, rodelas de tomate, parmesão ralado e folhas de manjericão." },
-    { id: "bacon", name: "Bacon Crocante", category: "salgadas", price: 49.00, desc: "Molho de tomate artesanal, muçarela, cubos de bacon dourado, cebola, azeitonas e orégano." },
+    { id: "mucarela", name: "Muçarela", category: "salgadas", price: 46.00, image: "img/site/mucarela.jpg", desc: "Molho de tomate artesanal, muçarela derretida, rodelas de tomate fresco, azeitonas e orégano." },
+    { id: "calabresa-pura", name: "Calabresa Tradicional", category: "salgadas", price: 46.00, image: "img/site/calabresa-pura.jpg", desc: "Molho de tomate artesanal, calabresa fatiada curada, azeitonas e orégano (sem cebola)." },
+    { id: "calabresa-cebola", name: "Calabresa Acebolada", category: "salgadas", price: 46.00, image: "img/site/calabresa-cebola.jpg", desc: "Molho de tomate artesanal, calabresa fatiada, cebola fresca em rodelas, azeitonas e orégano." },
+    { id: "calabresa-requeijao", name: "Calabresa com Requeijão", category: "salgadas", price: 49.00, image: "img/site/calabresa-requeijao.jpg", desc: "Molho de tomate artesanal, calabresa fatiada, cobertura generosa de requeijão cremoso, azeitonas e orégano." },
+    { id: "toscana", name: "Toscana", category: "salgadas", price: 48.00, image: "img/site/toscana.jpg", desc: "Molho de tomate artesanal, calabresa moída temperada coberta com muçarela, azeitonas e orégano." },
+    { id: "baiana", name: "Baiana", category: "salgadas", price: 48.00, image: "img/site/baiana.jpg", desc: "Molho de tomate artesanal, calabresa moída, ovo cozido picado, cebola, pimenta calabresa e orégano." },
+    { id: "bauru", name: "Bauru", category: "salgadas", price: 47.00, image: "img/site/bauru.jpg", desc: "Molho de tomate artesanal, presunto fatiado, muçarela, rodelas de tomate fresco, azeitonas e orégano." },
+    { id: "portuguesa", name: "Portuguesa", category: "salgadas", price: 50.00, image: "img/site/portuguesa.jpg", desc: "Molho de tomate artesanal, presunto, muçarela, ovo cozido, cebola, milho verde, azeitonas e orégano." },
+    { id: "frango-requeijao", name: "Frango com Requeijão", category: "salgadas", price: 49.00, image: "img/site/frango-requeijao.jpg", desc: "Molho de tomate artesanal, peito de frango desfiado temperado, requeijão cremoso, azeitonas e orégano." },
+    { id: "caipira", name: "Caipira", category: "salgadas", price: 49.00, image: "img/site/caipira.jpg", desc: "Molho de tomate artesanal, frango desfiado, milho verde, muçarela derretida, azeitonas e orégano." },
+    { id: "marguerita", name: "Marguerita", category: "salgadas", price: 47.00, image: "img/site/marguerita.jpg", desc: "Molho de tomate artesanal, muçarela, rodelas de tomate, parmesão ralado e folhas de manjericão." },
+    { id: "bacon", name: "Bacon Crocante", category: "salgadas", price: 49.00, image: "img/site/bacon.jpg", desc: "Molho de tomate artesanal, muçarela, cubos de bacon dourado, cebola, azeitonas e orégano." },
 
     // 4 Doces (35cm - 8 fatias)
-    { id: "brigadeiro", name: "Brigadeiro Artesanal", category: "doces", price: 48.00, desc: "Base cremosa de chocolate meio amargo com creme de leite e granulado de chocolate." },
-    { id: "prestigio", name: "Prestígio", category: "doces", price: 49.00, desc: "Ganache cremosa de chocolate coberta com coco ralado úmido e toque de leite condensado." },
-    { id: "confeitos", name: "Confeitos Coloridos", category: "doces", price: 50.00, desc: "Ganache cremosa de chocolate finalizada com confeitos de chocolate coloridos crocantes." },
-    { id: "romeu-julieta", name: "Romeu & Julieta", category: "doces", price: 48.00, desc: "Muçarela derretida combinada com goiabada cremosa artesanal." },
+    { id: "brigadeiro", name: "Brigadeiro Artesanal", category: "doces", price: 48.00, image: "img/site/brigadeiro.jpg", desc: "Base cremosa de chocolate meio amargo com creme de leite e granulado de chocolate." },
+    { id: "prestigio", name: "Prestígio", category: "doces", price: 49.00, image: "img/site/prestigio.jpg", desc: "Ganache cremosa de chocolate coberta com coco ralado úmido e toque de leite condensado." },
+    { id: "confeitos", name: "Confeitos Coloridos", category: "doces", price: 50.00, image: "img/site/confeitos.jpg", desc: "Ganache cremosa de chocolate finalizada com confeitos de chocolate coloridos crocantes." },
+    { id: "romeu-julieta", name: "Romeu & Julieta", category: "doces", price: 48.00, image: "img/site/romeu-julieta.jpg", desc: "Muçarela derretida combinada com goiabada cremosa artesanal." },
 
     // Bebidas
-    { id: "refri-2l", name: "Refrigerante 2 Litros", category: "bebidas", price: 20.00, desc: "Garrafa 2L bem gelada (consulte sabores disponíveis no WhatsApp)." }
+    { id: "refri-2l", name: "Refrigerante 2 Litros", category: "bebidas", price: 20.00, image: "img/site/refri-2l.jpg", desc: "Garrafa 2L bem gelada (consulte sabores disponíveis no WhatsApp)." }
 ];
-
+  
 let cart = [];
 let currentCategory = "todas";
 
@@ -45,21 +45,26 @@ function renderMenu() {
                 ? "Doce • 35cm"
                 : "Bebida";
 
+        const photoHTML = item.image
+            ? `<img src="${item.image}" alt="${item.name}" class="pizza-photo" loading="lazy" onerror="this.style.display='none'" />`
+            : "";
+
         return `
-      <article class="pizza-card">
-        <div>
-          <span class="card-badge ${item.category}">${badgeLabel}</span>
-          <h3>${item.name}</h3>
-          <p class="pizza-desc">${item.desc}</p>
-        </div>
-        <div class="card-footer">
-          <span class="price-tag">${formatBRL(item.price)}</span>
-          <button class="add-btn" onclick="addToCart('${item.id}')">+ Adicionar</button>
-        </div>
-      </article>
-    `;
+        <article class="pizza-card">
+          <div>
+            ${photoHTML}
+            <span class="card-badge ${item.category}">${badgeLabel}</span>
+            <h3>${item.name}</h3>
+            <p class="pizza-desc">${item.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">${formatBRL(item.price)}</span>
+            <button class="add-btn" onclick="addToCart('${item.id}')">+ Adicionar</button>
+          </div>
+        </article>
+      `;
     }).join("");
-}
+} 
 
 function filterMenu(category, btn) {
     currentCategory = category;
@@ -243,6 +248,7 @@ function sendOrderToWhatsApp() {
     if (notes) {
         message += `* Observações:* ${notes} \n`;
     }
+
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
 }
