@@ -50,7 +50,7 @@ function renderMenu() {
             : "";
 
         return `
-        <article class="pizza-card">
+        <article class="pizza-card ${item.category}">      
           <div>
             ${photoHTML}
             <span class="card-badge ${item.category}">${badgeLabel}</span>

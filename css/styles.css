@@ -171,6 +171,12 @@ body {
     display: block;
 }
 
+.pizza-card.bebidas .pizza-photo {
+    object-fit: contain;
+    background-color: #FFFFFF;
+    padding: 1px;
+}
+
 .pizza-card {
     background-color: var(--surface-card);
     border: 1px solid var(--border-warm);
